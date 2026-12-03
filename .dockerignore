@@ -1,0 +1,19 @@
+# Exclude version control, local secrets, and host-only docs from build context
+.git
+.gitignore
+.gitattributes
+.env
+docker-compose.yml
+
+secrets
+secrets/*
+
+docs
+README.md
+specs.md
+
+*.log
+*.tmp
+*.csv
+.DS_Store
+Thumbs.db

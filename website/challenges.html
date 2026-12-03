@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux Wargame | Challenges</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Linux Wargame</a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        Menu
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a class="active" href="challenges.html">Challenges</a>
+        <a href="commands.html">Commands</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="otw-layout">
+      <aside class="sidemenu" aria-label="Challenge level list">
+        <h2 class="sidemenu-title">Levels</h2>
+        <ul class="sidemenu-list js-level-nav">
+          <li><a href="#level-0">Level 0</a></li>
+          <li><a href="#level-00">Level 0 &rarr; Level 1</a></li>
+          <li><a href="#level-01">Level 1 &rarr; Level 2</a></li>
+          <li><a href="#level-02">Level 2 &rarr; Level 3</a></li>
+          <li><a href="#level-03">Level 3</a></li>
+          <!--
+            TO ADD A NEW LEVEL IN THE SIDEBAR:
+            1. Add the matching level entry in config/manifest.yaml.
+            2. Update the previous final level link text if needed (e.g. Level 3 -> Level 4)
+               and add a new list item pointing to its section id:
+               <li><a href="#level-04">Level 4</a></li>
+          -->
+        </ul>
+      </aside>
+
+      <div class="content-area">
+        <!-- LEVEL 0 (SSH Connection Entry) -->
+        <section id="level-0" class="level-panel active">
+          <h1>Level 0</h1>
+
+          <h2>Level Goal</h2>
+          <p>
+            The goal of this level is for you to log into the game using SSH. The host to which
+            you need to connect is <code class="js-server-host">192.168.1.100</code>, on port
+            <code>2220</code>. The username is your Level 0 account
+            (<code>student01-l0</code> through <code>student15-l0</code>) and the password is
+            <code>linuxwargame0</code>. Once logged in, go to the
+            <a href="#level-00">Level 0 &rarr; Level 1</a> page to find out how to beat Level 0.
+          </p>
+          <div class="code-block">
+            <pre><code>ssh student01-l0@<span class="js-server-host">192.168.1.100</span> -p 2220</code></pre>
+          </div>
+
+          <h2>Commands you may need to solve this level</h2>
+          <div class="cmd-chips">
+            <a class="cmd-chip" href="commands.html#ssh">ssh</a>
+          </div>
+
+          <h2>Helpful Reading Material</h2>
+          <ul>
+            <li><a href="commands.html#intro">Introduction to User Commands</a></li>
+            <li><a href="commands.html#ssh">Connecting with OpenSSH (ssh)</a></li>
+            <li><a href="commands.html#man">Reading Manual Pages (man)</a></li>
+          </ul>
+
+          <div class="level-pager">
+            <span></span>
+            <a href="#level-00">Level 0 &rarr; Level 1 &rarr;</a>
+          </div>
+        </section>
+
+        <!-- LEVEL 0 -> LEVEL 1 -->
+        <section id="level-00" class="level-panel">
+          <h1>Level 0 &rarr; Level 1</h1>
+
+          <h2>Level Goal</h2>
+          <p>
+            The password for the next level is stored in a file called
+            <code>start_here.note</code> located in the home directory.
+          </p>
+
+          <h2>Commands you may need to solve this level</h2>
+          <div class="cmd-chips">
+            <a class="cmd-chip" href="commands.html#ls">ls</a>
+            <a class="cmd-chip" href="commands.html#cd">cd</a>
+            <a class="cmd-chip" href="commands.html#cat">cat</a>
+            <a class="cmd-chip" href="commands.html#file">file</a>
+            <a class="cmd-chip" href="commands.html#du">du</a>
+            <a class="cmd-chip" href="commands.html#find">find</a>
+          </div>
+
+          <h2>Helpful Reading Material</h2>
+          <ul>
+            <li><a href="commands.html#ls">Listing Directory Contents (ls)</a></li>
+            <li><a href="commands.html#cat">Viewing File Contents (cat)</a></li>
+          </ul>
+
+          <div class="level-pager">
+            <a href="#level-0">&larr; Level 0</a>
+            <a href="#level-01">Level 1 &rarr; Level 2 &rarr;</a>
+          </div>
+        </section>
+
+        <!-- LEVEL 1 -> LEVEL 2 -->
+        <section id="level-01" class="level-panel">
+          <h1>Level 1 &rarr; Level 2</h1>
+
+          <h2>Level Goal</h2>
+          <p>
+            The password for the next level is stored in a file somewhere under the
+            <code>vault</code> directory and has all of the following properties:
+          </p>
+          <ul>
+            <li>human-readable</li>
+            <li>1033 bytes in size</li>
+            <li>not executable</li>
+          </ul>
+
+          <h2>Commands you may need to solve this level</h2>
+          <div class="cmd-chips">
+            <a class="cmd-chip" href="commands.html#ls">ls</a>
+            <a class="cmd-chip" href="commands.html#cd">cd</a>
+            <a class="cmd-chip" href="commands.html#cat">cat</a>
+            <a class="cmd-chip" href="commands.html#file">file</a>
+            <a class="cmd-chip" href="commands.html#du">du</a>
+            <a class="cmd-chip" href="commands.html#find">find</a>
+          </div>
+
+          <h2>Helpful Reading Material</h2>
+          <ul>
+            <li><a href="commands.html#find">Searching Files by Properties (find)</a></li>
+            <li><a href="commands.html#file">Identifying File Types (file)</a></li>
+          </ul>
+
+          <div class="level-pager">
+            <a href="#level-00">&larr; Level 0 &rarr; Level 1</a>
+            <a href="#level-02">Level 2 &rarr; Level 3 &rarr;</a>
+          </div>
+        </section>
+
+        <!-- LEVEL 2 -> LEVEL 3 -->
+        <section id="level-02" class="level-panel">
+          <h1>Level 2 &rarr; Level 3</h1>
+
+          <h2>Level Goal</h2>
+          <p>
+            The password for the next level is stored in the file <code>capture.dat</code> in
+            one of the few human-readable strings, preceded by several &lsquo;=&rsquo; characters.
+          </p>
+
+          <h2>Commands you may need to solve this level</h2>
+          <div class="cmd-chips">
+            <a class="cmd-chip" href="commands.html#grep">grep</a>
+            <a class="cmd-chip" href="commands.html#sort">sort</a>
+            <a class="cmd-chip" href="commands.html#uniq">uniq</a>
+            <a class="cmd-chip" href="commands.html#strings">strings</a>
+            <a class="cmd-chip" href="commands.html#base64">base64</a>
+            <a class="cmd-chip" href="commands.html#tr">tr</a>
+            <a class="cmd-chip" href="commands.html#tar">tar</a>
+            <a class="cmd-chip" href="commands.html#gzip">gzip</a>
+            <a class="cmd-chip" href="commands.html#bzip2">bzip2</a>
+            <a class="cmd-chip" href="commands.html#xxd">xxd</a>
+          </div>
+
+          <h2>Helpful Reading Material</h2>
+          <ul>
+            <li><a href="commands.html#strings">Extracting Printable Text (strings)</a></li>
+            <li><a href="commands.html#grep">Matching Patterns (grep)</a></li>
+          </ul>
+
+          <div class="level-pager">
+            <a href="#level-01">&larr; Level 1 &rarr; Level 2</a>
+            <a href="#level-03">Level 3 &rarr;</a>
+          </div>
+        </section>
+
+        <!-- LEVEL 3 (Final Level) -->
+        <section id="level-03" class="level-panel">
+          <h1>Level 3</h1>
+
+          <h2>Level Goal</h2>
+          <p>
+            The completion message is stored in the file <code>ledger.log</code> and is the only
+            line of text that occurs only once.
+          </p>
+
+          <h2>Commands you may need to solve this level</h2>
+          <div class="cmd-chips">
+            <a class="cmd-chip" href="commands.html#grep">grep</a>
+            <a class="cmd-chip" href="commands.html#sort">sort</a>
+            <a class="cmd-chip" href="commands.html#uniq">uniq</a>
+            <a class="cmd-chip" href="commands.html#strings">strings</a>
+            <a class="cmd-chip" href="commands.html#base64">base64</a>
+            <a class="cmd-chip" href="commands.html#tr">tr</a>
+            <a class="cmd-chip" href="commands.html#tar">tar</a>
+            <a class="cmd-chip" href="commands.html#gzip">gzip</a>
+            <a class="cmd-chip" href="commands.html#bzip2">bzip2</a>
+            <a class="cmd-chip" href="commands.html#xxd">xxd</a>
+          </div>
+
+          <h2>Helpful Reading Material</h2>
+          <ul>
+            <li><a href="commands.html#sort">Sorting Lines (sort)</a></li>
+            <li><a href="commands.html#uniq">Filtering Unique Lines (uniq)</a></li>
+          </ul>
+
+          <div class="level-pager">
+            <a href="#level-02">&larr; Level 2 &rarr; Level 3</a>
+            <span></span>
+          </div>
+        </section>
+
+        <!--
+          TO ADD A NEW LEVEL PANEL (e.g. level-04):
+          Copy the <section> block below, set id="level-04" matching config/manifest.yaml,
+          fill in Level Goal, Commands, and Helpful Reading Material (pointing to commands.html#<cmd>).
+          NEVER include passwords or challenge solutions.
+
+          <section id="level-04" class="level-panel">
+            <h1>Level 4</h1>
+            <h2>Level Goal</h2>
+            <p>Describe the goal for Level 4 here.</p>
+            <h2>Commands you may need to solve this level</h2>
+            <div class="cmd-chips">
+              <a class="cmd-chip" href="commands.html#ls">ls</a>
+            </div>
+            <h2>Helpful Reading Material</h2>
+            <ul>
+              <li><a href="commands.html#man">Using Manual Pages (man)</a></li>
+            </ul>
+            <div class="level-pager">
+              <a href="#level-03">&larr; Level 3</a>
+              <span></span>
+            </div>
+          </section>
+        -->
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="creator-badge">
+        <img class="creator-avatar" src="assets/aqxamid.png" alt="Aqxamid profile picture" width="28" height="28">
+        <span>made by <span class="creator-name">Aqxamid</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

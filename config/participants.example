@@ -1,0 +1,17 @@
+# Bandit LAN Wargame - Centralized Participant Configuration
+#
+# Copy this file to config/participants.conf to customize the participant roster
+# without modifying Git-tracked defaults.
+#
+# Mode options:
+#   range : Generate PARTICIPANT_COUNT usernames using prefix + zero-padded index
+#           (e.g. student01 .. student15)
+#   list  : Use the explicit space- or comma-separated usernames in PARTICIPANT_LIST
+
+PARTICIPANT_MODE=range
+PARTICIPANT_PREFIX=student
+PARTICIPANT_COUNT=15
+PARTICIPANT_PADDING=2
+
+# Used only when PARTICIPANT_MODE=list (lowercase letters, digits, _ or -)
+PARTICIPANT_LIST=

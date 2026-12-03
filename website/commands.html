@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux Wargame | Commands</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Linux Wargame</a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        Menu
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="challenges.html">Challenges</a>
+        <a class="active" href="commands.html">Commands</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="content-area">
+      <h1>Commands Reference</h1>
+
+      <div class="cmd-picker js-cmd-nav" aria-label="Select command documentation">
+        <div class="cmd-group">
+          <span class="cmd-group-label">Basics &amp; Help</span>
+          <div class="cmd-btn-row">
+            <a class="cmd-btn active" href="#intro">intro</a>
+            <a class="cmd-btn" href="#man">man</a>
+            <a class="cmd-btn" href="#help">help</a>
+            <a class="cmd-btn" href="#ssh">ssh</a>
+          </div>
+        </div>
+
+        <div class="cmd-group">
+          <span class="cmd-group-label">Files &amp; Navigation</span>
+          <div class="cmd-btn-row">
+            <a class="cmd-btn" href="#ls">ls</a>
+            <a class="cmd-btn" href="#cd">cd</a>
+            <a class="cmd-btn" href="#cat">cat</a>
+            <a class="cmd-btn" href="#file">file</a>
+            <a class="cmd-btn" href="#du">du</a>
+            <a class="cmd-btn" href="#find">find</a>
+          </div>
+        </div>
+
+        <div class="cmd-group">
+          <span class="cmd-group-label">Text &amp; Inspection</span>
+          <div class="cmd-btn-row">
+            <a class="cmd-btn" href="#grep">grep</a>
+            <a class="cmd-btn" href="#sort">sort</a>
+            <a class="cmd-btn" href="#uniq">uniq</a>
+            <a class="cmd-btn" href="#strings">strings</a>
+            <a class="cmd-btn" href="#tr">tr</a>
+          </div>
+        </div>
+
+        <div class="cmd-group">
+          <span class="cmd-group-label">Archives &amp; Encoding</span>
+          <div class="cmd-btn-row">
+            <a class="cmd-btn" href="#base64">base64</a>
+            <a class="cmd-btn" href="#tar">tar</a>
+            <a class="cmd-btn" href="#gzip">gzip</a>
+            <a class="cmd-btn" href="#bzip2">bzip2</a>
+            <a class="cmd-btn" href="#xxd">xxd</a>
+          </div>
+        </div>
+      </div>
+
+      <section id="intro" class="cmd-panel active">
+        <h2>intro &mdash; Introduction to User Commands</h2>
+        <p>
+          A Linux shell executes commands typed at the prompt. Most commands follow the pattern
+          <code>command [options] [arguments]</code>.
+        </p>
+        <ul>
+          <li><strong>Pipes (<code>|</code>):</strong> Pass stdout from one command as stdin to another.</li>
+          <li><strong>Hidden files:</strong> Filenames starting with <code>.</code> are hidden unless <code>ls -a</code> is used.</li>
+          <li><strong>Special paths:</strong> <code>.</code> is the current directory, <code>..</code> is the parent directory, and <code>~</code> is your home directory.</li>
+        </ul>
+        <div class="code-block">
+          <pre><code>pwd
+ls -la
+command --help</code></pre>
+        </div>
+      </section>
+
+      <section id="man" class="cmd-panel">
+        <h2>man &mdash; Interface to System Reference Manuals</h2>
+        <p><code>man [section] page</code></p>
+        <p>Opens the built-in manual page for a Linux command or configuration file.</p>
+        <ul>
+          <li><code>Space</code> / <code>PageDown</code>: Scroll down one page.</li>
+          <li><code>/pattern</code>: Search forward (<code>n</code> for next, <code>N</code> for previous).</li>
+          <li><code>q</code>: Quit the manual viewer.</li>
+        </ul>
+        <div class="code-block">
+          <pre><code>man ls
+man man</code></pre>
+        </div>
+      </section>
+
+      <section id="help" class="cmd-panel">
+        <h2>help &mdash; Display Information About Shell Built-ins</h2>
+        <p><code>help [-d] [-s] [pattern ...]</code></p>
+        <p>
+          Shell built-in commands such as <code>cd</code>, <code>pwd</code>, and <code>exit</code>
+          are implemented inside Bash itself rather than standalone binaries, so their documentation
+          is shown via <code>help</code> instead of <code>man</code>.
+        </p>
+        <div class="code-block">
+          <pre><code>help cd
+help</code></pre>
+        </div>
+      </section>
+
+      <section id="ssh" class="cmd-panel">
+        <h2>ssh &mdash; OpenSSH Remote Login Client</h2>
+        <p><code>ssh [-p port] user@host</code></p>
+        <ul>
+          <li><code>-p port</code>: Specify the remote SSH TCP port when it differs from port 22.</li>
+        </ul>
+        <div class="code-block">
+          <pre><code>ssh username@host -p 2220</code></pre>
+        </div>
+      </section>
+
+      <section id="ls" class="cmd-panel">
+        <h2>ls &mdash; List Directory Contents</h2>
+        <p><code>ls [OPTION]... [FILE]...</code></p>
+        <ul>
+          <li><code>-a</code>: Include hidden entries beginning with <code>.</code>.</li>
+          <li><code>-l</code>: Show permissions, owner, byte size, and modification time.</li>
+          <li><code>-h</code>: Display human-readable sizes alongside <code>-l</code>.</li>
+        </ul>
+        <div class="code-block">
+          <pre><code>ls -la
+ls -lh /path/to/dir</code></pre>
+        </div>
+      </section>
+
+      <section id="cd" class="cmd-panel">
+        <h2>cd &mdash; Change Shell Working Directory</h2>
+        <p><code>cd [directory]</code></p>
+        <p>
+          Changes the shell&rsquo;s current directory. With no argument, returns to your home directory.
+          Quote paths that contain spaces.
+        </p>
+        <div class="code-block">
+          <pre><code>cd subdir
+cd ..
+cd ~</code></pre>
+        </div>
+      </section>
+
+      <section id="cat" class="cmd-panel">
+        <h2>cat &mdash; Concatenate Files and Print on Standard Output</h2>
+        <p><code>cat [OPTION]... [FILE]...</code></p>
+        <ul>
+          <li><code>-n</code>: Number output lines.</li>
+          <li><code>--</code>: Stop parsing options (needed if a filename starts with <code>-</code>).</li>
+        </ul>
+        <div class="code-block">
+          <pre><code>cat example.txt
+cat ./-dashfile</code></pre>
+        </div>
+      </section>
+
+      <section id="file" class="cmd-panel">
+        <h2>file &mdash; Determine File Type</h2>
+        <p><code>file [OPTION]... FILE...</code></p>
+        <p>
+          Inspects file contents rather than extensions to determine whether a file contains plain
+          ASCII/UTF-8 text, raw binary data, an archive, or an executable binary.
+        </p>
+        <div class="code-block">
+          <pre><code>file sample.bin
+file dir/*</code></pre>
+        </div>
+      </section>
+
+      <section id="du" class="cmd-panel">
+        <h2>du &mdash; Estimate File Space Usage</h2>
+        <p><code>du [OPTION]... [FILE]...</code></p>
+        <ul>
+          <li><code>-b</code>: Display exact apparent size in bytes.</li>
+          <li><code>-h</code>: Display sizes in human-readable units.</li>
+          <li><code>-a</code>: Include individual files as well as directories.</li>
+        </ul>
+        <div class="code-block">
+          <pre><code>du -ab dir/</code></pre>
+        </div>
+      </section>
+
+      <section id="find" class="cmd-panel">
+        <h2>find &mdash; Search for Files in a Directory Hierarchy</h2>
+        <p><code>find [starting-point...] [expression]</code></p>
+        <ul>
+          <li><code>-type f</code>: Match regular files only (use <code>d</code> for directories).</li>
+          <li><code>-size N[c|k|M]</code>: Match exact size (<code>c</code> denotes bytes).</li>
+          <li><code>-executable</code> / <code>! -executable</code>: Match executable or non-executable files.</li>
+          <li><code>-name "pattern"</code>: Match filename pattern.</li>
+          <li><code>-exec cmd {} +</code>: Execute a command against matched files.</li>
+        </ul>
+        <div class="code-block">
+          <pre><code>find . -type f -name "*.log"
+find /tmp -type f -size 512c ! -executable</code></pre>
+        </div>
+      </section>
+
+      <section id="grep" class="cmd-panel">
+        <h2>grep &mdash; Print Lines That Match Patterns</h2>
+        <p><code>grep [OPTION]... PATTERNS [FILE]...</code></p>
+        <ul>
+          <li><code>-i</code>: Ignore case distinctions.</li>
+          <li><code>-v</code>: Select non-matching lines.</li>
+          <li><code>-E</code>: Interpret pattern as an extended regular expression.</li>
+          <li><code>-a</code>: Process binary input as if it were text.</li>
+        </ul>
+        <div class="code-block">
+          <pre><code>grep "pattern" sample.txt
+some_command | grep -i "keyword"</code></pre>
+        </div>
+      </section>
+
+      <section id="sort" class="cmd-panel">
+        <h2>sort &mdash; Sort Lines of Text Files</h2>
+        <p><code>sort [OPTION]... [FILE]...</code></p>
+        <ul>
+          <li><code>-r</code>: Reverse sort order.</li>
+          <li><code>-n</code>: Sort numerically.</li>
+          <li><code>-u</code>: Keep only the first of equal lines.</li>
+        </ul>
+        <div class="code-block">
+          <pre><code>sort list.txt</code></pre>
+        </div>
+      </section>
+
+      <section id="uniq" class="cmd-panel">
+        <h2>uniq &mdash; Report or Omit Repeated Lines</h2>
+        <p><code>uniq [OPTION]... [INPUT [OUTPUT]]</code></p>
+        <p>
+          Detects <strong>adjacent</strong> duplicate lines, so text is normally sorted with
+          <code>sort</code> before piping into <code>uniq</code>.
+        </p>
+        <ul>
+          <li><code>-u</code>: Print only lines that appear once.</li>
+          <li><code>-d</code>: Print only duplicated lines.</li>
+          <li><code>-c</code>: Prefix each line with its occurrence count.</li>
+        </ul>
+        <div class="code-block">
+          <pre><code>sort lines.txt | uniq -c
+sort lines.txt | uniq -u</code></pre>
+        </div>
+      </section>
+
+      <section id="strings" class="cmd-panel">
+        <h2>strings &mdash; Print Sequences of Printable Characters in Files</h2>
+        <p><code>strings [OPTION]... FILE...</code></p>
+        <p>
+          Extracts sequences of printable characters (at least 4 characters long by default) from
+          binary or mixed files.
+        </p>
+        <ul>
+          <li><code>-n MIN</code>: Set minimum printable string length.</li>
+        </ul>
+        <div class="code-block">
+          <pre><code>strings binary_file.bin</code></pre>
+        </div>
+      </section>
+
+      <section id="tr" class="cmd-panel">
+        <h2>tr &mdash; Translate or Delete Characters</h2>
+        <p><code>tr [OPTION]... STRING1 [STRING2]</code></p>
+        <ul>
+          <li><code>-d</code>: Delete characters listed in <code>STRING1</code>.</li>
+        </ul>
+        <div class="code-block">
+          <pre><code>echo "hello" | tr 'a-z' 'A-Z'
+echo "a-b-c" | tr -d '-'</code></pre>
+        </div>
+      </section>
+
+      <section id="base64" class="cmd-panel">
+        <h2>base64 &mdash; Base64 Encode or Decode Data</h2>
+        <p><code>base64 [OPTION]... [FILE]</code></p>
+        <ul>
+          <li><code>-d</code>: Decode Base64 text back to its original bytes.</li>
+        </ul>
+        <div class="code-block">
+          <pre><code>echo "aGVsbG8K" | base64 -d</code></pre>
+        </div>
+      </section>
+
+      <section id="tar" class="cmd-panel">
+        <h2>tar &mdash; Archiving Utility</h2>
+        <p><code>tar [OPTION]... [FILE]...</code></p>
+        <ul>
+          <li><code>-t</code>: List archive contents.</li>
+          <li><code>-x</code>: Extract files from an archive.</li>
+          <li><code>-f FILE</code>: Specify archive filename.</li>
+          <li><code>-v</code>: Show processed filenames verbosely.</li>
+        </ul>
+        <div class="code-block">
+          <pre><code>tar -tf archive.tar
+tar -xf archive.tar</code></pre>
+        </div>
+      </section>
+
+      <section id="gzip" class="cmd-panel">
+        <h2>gzip &mdash; Compress or Expand Files</h2>
+        <p><code>gzip [OPTION]... [FILE]...</code></p>
+        <ul>
+          <li><code>-d</code>: Decompress (same as <code>gunzip</code>).</li>
+          <li><code>-c</code>: Write decompressed bytes to stdout.</li>
+        </ul>
+        <div class="code-block">
+          <pre><code>gzip -d sample.gz</code></pre>
+        </div>
+      </section>
+
+      <section id="bzip2" class="cmd-panel">
+        <h2>bzip2 &mdash; Block-Sorting File Compressor</h2>
+        <p><code>bzip2 [OPTION]... [FILE]...</code></p>
+        <ul>
+          <li><code>-d</code>: Decompress (same as <code>bunzip2</code>).</li>
+          <li><code>-c</code>: Write decompressed bytes to stdout.</li>
+        </ul>
+        <div class="code-block">
+          <pre><code>bzip2 -d sample.bz2</code></pre>
+        </div>
+      </section>
+
+      <section id="xxd" class="cmd-panel">
+        <h2>xxd &mdash; Make a Hexdump or Reverse It</h2>
+        <p><code>xxd [OPTION]... [INFILE [OUTFILE]]</code></p>
+        <ul>
+          <li><code>-r</code>: Reverse a hexdump back into binary form.</li>
+        </ul>
+        <div class="code-block">
+          <pre><code>xxd sample.bin
+xxd -r dump.hex restored.bin</code></pre>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="creator-badge">
+        <img class="creator-avatar" src="assets/aqxamid.png" alt="Aqxamid profile picture" width="28" height="28">
+        <span>made by <span class="creator-name">Aqxamid</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

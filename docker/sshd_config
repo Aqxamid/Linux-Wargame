@@ -1,0 +1,36 @@
+# Bandit LAN Wargame - OpenSSH Server Configuration
+# Only managed accounts in group "bandit-players" may authenticate via password.
+
+Port 22
+AddressFamily inet
+ListenAddress 0.0.0.0
+
+PermitRootLogin no
+PasswordAuthentication yes
+PubkeyAuthentication no
+KbdInteractiveAuthentication no
+UsePAM yes
+
+AllowGroups bandit-players
+
+X11Forwarding no
+AllowAgentForwarding no
+AllowTcpForwarding no
+PermitTunnel no
+PermitUserEnvironment no
+
+MaxAuthTries 3
+LoginGraceTime 30
+MaxSessions 10
+MaxStartups 30:30:60
+
+ClientAliveInterval 300
+ClientAliveCountMax 2
+
+UseDNS no
+PrintMotd no
+
+SyslogFacility AUTH
+LogLevel INFO
+
+Subsystem sftp /usr/lib/openssh/sftp-server

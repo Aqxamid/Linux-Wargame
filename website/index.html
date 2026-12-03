@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux Wargame | Home</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Linux Wargame</a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        Menu
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Primary navigation">
+        <a class="active" href="index.html">Home</a>
+        <a href="challenges.html">Challenges</a>
+        <a href="commands.html">Commands</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="otw-layout">
+      <aside class="sidemenu" aria-label="Levels menu">
+        <h2 class="sidemenu-title">Linux Wargame</h2>
+        <ul class="sidemenu-list">
+          <li><a href="challenges.html#level-0">Level 0</a></li>
+          <li><a href="challenges.html#level-00">Level 0 &rarr; Level 1</a></li>
+          <li><a href="challenges.html#level-01">Level 1 &rarr; Level 2</a></li>
+          <li><a href="challenges.html#level-02">Level 2 &rarr; Level 3</a></li>
+          <li><a href="challenges.html#level-03">Level 3</a></li>
+        </ul>
+      </aside>
+
+      <div class="content-area">
+        <h1>Linux Wargame</h1>
+        <p>
+          The Linux Wargame is aimed at absolute beginners. It will teach you the basics needed
+          to navigate Linux systems and solve command-line challenges.
+        </p>
+
+        <h2>Note for beginners</h2>
+        <p>
+          This game, like most other wargames, is organised in levels. You start at
+          <a href="challenges.html#level-0">Level 0</a> and try to &ldquo;beat&rdquo; or
+          &ldquo;finish&rdquo; it. Finishing a level results in information on how to start the
+          next level. The sections on the <a href="challenges.html">Challenges</a> page for
+          &ldquo;Level &lt;X&gt;&rdquo; contain information on how to gain access from the
+          previous level. All levels in this game are linked in the side menu on the left.
+        </p>
+        <p>
+          You will encounter many situations in which you have no idea what you are supposed to
+          do. <strong>Don&rsquo;t panic! Don&rsquo;t give up!</strong> The purpose of this game
+          is for you to learn the basics. Part of learning the basics is reading a lot of new
+          information. If you&rsquo;ve never used the command line before, a good first read is
+          the <a href="commands.html#intro">introduction to user commands</a>.
+        </p>
+        <p>There are several things you can try when you are unsure how to continue:</p>
+        <ul>
+          <li>
+            First, if you know a command, but don&rsquo;t know how to use it, try the manual
+            (<a href="commands.html#man">man page</a>) by entering
+            <code>man &lt;command&gt;</code>. For example, <code>man ls</code> to learn about the
+            &ldquo;ls&rdquo; command. The &ldquo;man&rdquo; command also has a manual, try it!
+            When using man, press <code>q</code> to quit (you can also use <code>/</code> and
+            <code>n</code> and <code>N</code> to search).
+          </li>
+          <li>
+            Second, if there is no man page, the command might be a shell built-in. In that case
+            use the <a href="commands.html#help"><code>help &lt;X&gt;</code></a> command. E.g.
+            <code>help cd</code>
+          </li>
+          <li>
+            Lastly, check the offline <a href="commands.html">Commands</a> documentation for quick
+            command references, or ask your instructor in the classroom.
+          </li>
+        </ul>
+        <p>
+          You&rsquo;re ready to start! Begin with <a href="challenges.html#level-0">Level 0</a>,
+          linked at the left of this page. Good luck!
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="creator-badge">
+        <img class="creator-avatar" src="assets/aqxamid.png" alt="Aqxamid profile picture" width="28" height="28">
+        <span>made by <span class="creator-name">Aqxamid</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

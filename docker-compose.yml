@@ -1,0 +1,21 @@
+services:
+  bandit:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: bandit-lan:latest
+    container_name: bandit-lan
+    ports:
+      - "2220:22"
+      - "3000:80"
+    volumes:
+      # Read-only admin secrets mount shielded inside root-owned /etc/bandit (0700)
+      - ./secrets:/etc/bandit/secrets:ro
+    tmpfs:
+      - /tmp:rw,mode=1777,size=128m
+      - /var/tmp:rw,mode=1777,size=64m
+    restart: unless-stopped
+    init: true
+    mem_limit: 2g
+    cpus: 2.0
+    pids_limit: 256

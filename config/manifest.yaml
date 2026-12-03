@@ -1,0 +1,33 @@
+# Linux Wargame - Central Challenge Manifest
+#
+# Defines the ordered challenge levels, corresponding SSH username suffixes,
+# challenge directories (relative to /opt/bandit inside the container), setup
+# scripts, and progression targets.
+#
+# NEVER store plaintext challenge answers or passwords in this file.
+# Configure per-participant passwords in secrets/challenge-passwords.conf instead.
+
+levels:
+  - id: level-00
+    username_suffix: l0
+    directory: challenges/level-00
+    setup: setup.sh
+    next_level: level-01
+
+  - id: level-01
+    username_suffix: l1
+    directory: challenges/level-01
+    setup: setup.sh
+    next_level: level-02
+
+  - id: level-02
+    username_suffix: l2
+    directory: challenges/level-02
+    setup: setup.sh
+    next_level: level-03
+
+  - id: level-03
+    username_suffix: l3
+    directory: challenges/level-03
+    setup: setup.sh
+    next_level: null
